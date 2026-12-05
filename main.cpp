@@ -1,3 +1,5 @@
+#include <algorithm>
+#include <omp.h>
 #include "gaussian_sobel/pipeline.h"
 #include "canny_stages.h"
 #include <chrono>
@@ -106,8 +108,10 @@ int main(int argc, char *argv[])
     std::cerr << "pmap_step: " << pmap_step << "\n";
 
     cv::Mat result;
-    std::vector<uchar *> stack;
-    stack.reserve((size_t)src_cols * src_rows / 8);
+    const int bands = std::min(src_rows, omp_get_max_threads());
+    std::vector<std::vector<uchar *>> stacks(bands);
+    for (auto &stack : stacks)
+        stack.reserve((size_t)src_cols * src_rows / bands / 8);
 
     uchar *pmap_origin = pmap_p + pmap_step + left_pad; // pixel (0,0): 1 zero row above, 32 zero cols left
 
@@ -115,9 +119,17 @@ int main(int argc, char *argv[])
     gaussian_sobel_panels(gray.data, gray.step[0], src_cols, src_rows,
                           dx_p, dx.step1(), dy_p, dy.step1());
     auto gradients_done = Clock::now();
-    nonmax(0, src_rows, src_cols, src_rows, pmap_step, dx_p, dy_p, pmap_origin, low_thresh, high_thresh, stack);
+    #pragma omp parallel for schedule(static) if(bands > 1)
+    for (int band = 0; band < bands; ++band) {
+        int top = (int)((int64_t)src_rows * band / bands);
+        int bottom = (int)((int64_t)src_rows * (band + 1) / bands);
+        nonmax(top, bottom, src_cols, src_rows, pmap_step, dx_p, dy_p,
+               pmap_origin, low_thresh, high_thresh, stacks[band]);
+    }
     auto nonmax_done = Clock::now();
-    hysteresis(pmap_origin, pmap_step, stack);
+    #pragma omp parallel for schedule(static) if(bands > 1)
+    for (int band = 0; band < bands; ++band)
+        hysteresis(pmap_step, stacks[band], bands > 1);
     auto hysteresis_done = Clock::now();
     cv::Mat roi(pmap, cv::Rect(left_pad, 1, src_cols, src_rows));
     cv::compare(roi, 2, result, cv::CMP_EQ);

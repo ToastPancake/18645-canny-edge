@@ -12,4 +12,4 @@ void nonmax(const int boundary_top,
             const short low_thresh,
             const short high_thresh,
             std::vector<unsigned char *> &stack);
-void hysteresis(unsigned char *pmap, int pmap_step, std::vector<unsigned char *> &stack);
+void hysteresis(int pmap_step, std::vector<unsigned char *> &stack, bool parallel);

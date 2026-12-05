@@ -9,7 +9,7 @@ target_link_libraries(gaussian_sobel PUBLIC OpenMP::OpenMP_C)
 add_executable(baseline main.cpp canny_stages.cpp)
 target_compile_features(baseline PRIVATE cxx_std_11)
 target_compile_options(baseline PRIVATE -O3 -march=broadwell)
-target_link_libraries(baseline PRIVATE gaussian_sobel ${OpenCV_LIBS})
+target_link_libraries(baseline PRIVATE gaussian_sobel OpenMP::OpenMP_CXX ${OpenCV_LIBS})
 
 include(CTest)
 if(BUILD_TESTING)

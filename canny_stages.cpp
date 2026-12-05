@@ -349,7 +349,8 @@ void nonmax(const int boundary_top,
 
 // pmap must have a zeroed 1-pixel border on all sides (see section 3).
 // Only value 1 is ever promoted, so border zeros are never touched.
-void hysteresis(uchar *pmap, const int pmap_step, std::vector<uchar *> &stack)
+template<bool Parallel>
+static void trace_edges(const int pmap_step, std::vector<uchar *> &stack)
 {
     const std::ptrdiff_t offs[8] = {
         -pmap_step - 1, -pmap_step, -pmap_step + 1,
@@ -364,12 +365,29 @@ void hysteresis(uchar *pmap, const int pmap_step, std::vector<uchar *> &stack)
         for (int k = 0; k < 8; ++k)
         {
             uchar *n = m + offs[k];
-            if (*n == 1)
-            {
+            if (Parallel) {
+                // Different seed stacks can reach the same weak pixel.
+                if (__atomic_load_n(n, __ATOMIC_RELAXED) != 1)
+                    continue;
+                uchar weak = 1;
+                if (!__atomic_compare_exchange_n(n, &weak, 2, false,
+                                                 __ATOMIC_RELAXED, __ATOMIC_RELAXED))
+                    continue;
+            } else {
+                if (*n != 1)
+                    continue;
                 *n = 2;
-                stack.push_back(n);
             }
+            stack.push_back(n);
         }
     }
 }
 
+
+void hysteresis(int pmap_step, std::vector<uchar *> &stack, bool parallel)
+{
+    if (parallel)
+        trace_edges<true>(pmap_step, stack);
+    else
+        trace_edges<false>(pmap_step, stack);
+}
