@@ -1,0 +1,175 @@
+
+threads=1 trial=1
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.00296783 nonmax 0.00407384 hysteresis 0.00256891 total 0.00997792 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9  build/benchmark-edges.png
+
+threads=1 trial=2
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.00258746 nonmax 0.00379529 hysteresis 0.00244819 total 0.00914866 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9  build/benchmark-edges.png
+
+threads=1 trial=3
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.00254666 nonmax 0.00402208 hysteresis 0.00246377 total 0.00933648 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9  build/benchmark-edges.png
+
+threads=1 trial=4
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.00254576 nonmax 0.00378659 hysteresis 0.00249158 total 0.00911341 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9  build/benchmark-edges.png
+
+threads=1 trial=5
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.00270954 nonmax 0.00389968 hysteresis 0.00253941 total 0.00945807 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9  build/benchmark-edges.png
+
+threads=2 trial=1
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.00165962 nonmax 0.00415415 hysteresis 0.00263519 total 0.00880806 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9  build/benchmark-edges.png
+
+threads=2 trial=2
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.00156406 nonmax 0.00437707 hysteresis 0.00247535 total 0.00878335 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9  build/benchmark-edges.png
+
+threads=2 trial=3
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.00177359 nonmax 0.00360836 hysteresis 0.00256344 total 0.00826887 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9  build/benchmark-edges.png
+
+threads=2 trial=4
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.00173857 nonmax 0.00415744 hysteresis 0.00246435 total 0.00870048 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9  build/benchmark-edges.png
+
+threads=2 trial=5
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.00164014 nonmax 0.00387086 hysteresis 0.00244337 total 0.00830043 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9  build/benchmark-edges.png
+
+threads=4 trial=1
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.00103364 nonmax 0.00420791 hysteresis 0.00256667 total 0.00811514 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9  build/benchmark-edges.png
+
+threads=4 trial=2
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.00103134 nonmax 0.00428887 hysteresis 0.00251309 total 0.00814128 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9  build/benchmark-edges.png
+
+threads=4 trial=3
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.000971067 nonmax 0.0044076 hysteresis 0.00252465 total 0.00833075 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9  build/benchmark-edges.png
+
+threads=4 trial=4
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.00105556 nonmax 0.00438446 hysteresis 0.00265939 total 0.00840049 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9  build/benchmark-edges.png
+
+threads=4 trial=5
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.000948327 nonmax 0.00409213 hysteresis 0.00278866 total 0.00813981 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9  build/benchmark-edges.png
+
+threads=8 trial=1
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.000942875 nonmax 0.00396929 hysteresis 0.00259788 total 0.00781497 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9  build/benchmark-edges.png
+
+threads=8 trial=2
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.000885671 nonmax 0.00394626 hysteresis 0.00252452 total 0.00773598 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9  build/benchmark-edges.png
+
+threads=8 trial=3
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.00204024 nonmax 0.00384846 hysteresis 0.00273801 total 0.00891949 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9  build/benchmark-edges.png
+
+threads=8 trial=4
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.000966765 nonmax 0.00437925 hysteresis 0.00258205 total 0.00828861 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9  build/benchmark-edges.png
+
+threads=8 trial=5
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.000932485 nonmax 0.00413327 hysteresis 0.00251017 total 0.00799978 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9  build/benchmark-edges.png
+
+threads=10 trial=1
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.00341038 nonmax 0.00414809 hysteresis 0.00273899 total 0.0108106 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9  build/benchmark-edges.png
+
+threads=10 trial=2
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.0014293 nonmax 0.00411622 hysteresis 0.0025642 total 0.00841702 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9  build/benchmark-edges.png
+
+threads=10 trial=3
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.00109272 nonmax 0.00370547 hysteresis 0.00254437 total 0.00764089 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9  build/benchmark-edges.png
+
+threads=10 trial=4
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.000884751 nonmax 0.00417995 hysteresis 0.00277883 total 0.00816983 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9  build/benchmark-edges.png
+
+threads=10 trial=5
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.000937867 nonmax 0.00424722 hysteresis 0.00268747 total 0.00817719 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9  build/benchmark-edges.png

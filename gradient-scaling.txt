@@ -1,0 +1,100 @@
+
+threads=1 trial=1
+Kernel seconds 0.191514  useful GFLOP/s 13.175
+1024x770 checksum 155084208
+
+threads=1 trial=2
+Kernel seconds 0.179694  useful GFLOP/s 14.041
+1024x770 checksum 155084208
+
+threads=1 trial=3
+Kernel seconds 0.182189  useful GFLOP/s 13.849
+1024x770 checksum 155084208
+
+threads=1 trial=4
+Kernel seconds 0.219720  useful GFLOP/s 11.483
+1024x770 checksum 155084208
+
+threads=1 trial=5
+Kernel seconds 0.164885  useful GFLOP/s 15.302
+1024x770 checksum 155084208
+
+threads=2 trial=1
+Kernel seconds 0.094074  useful GFLOP/s 26.821
+1024x770 checksum 155084208
+
+threads=2 trial=2
+Kernel seconds 0.098895  useful GFLOP/s 25.513
+1024x770 checksum 155084208
+
+threads=2 trial=3
+Kernel seconds 0.092181  useful GFLOP/s 27.371
+1024x770 checksum 155084208
+
+threads=2 trial=4
+Kernel seconds 0.092955  useful GFLOP/s 27.144
+1024x770 checksum 155084208
+
+threads=2 trial=5
+Kernel seconds 0.086466  useful GFLOP/s 29.181
+1024x770 checksum 155084208
+
+threads=4 trial=1
+Kernel seconds 0.057391  useful GFLOP/s 43.964
+1024x770 checksum 155084208
+
+threads=4 trial=2
+Kernel seconds 0.043918  useful GFLOP/s 57.450
+1024x770 checksum 155084208
+
+threads=4 trial=3
+Kernel seconds 0.042916  useful GFLOP/s 58.792
+1024x770 checksum 155084208
+
+threads=4 trial=4
+Kernel seconds 0.044486  useful GFLOP/s 56.717
+1024x770 checksum 155084208
+
+threads=4 trial=5
+Kernel seconds 0.045998  useful GFLOP/s 54.853
+1024x770 checksum 155084208
+
+threads=8 trial=1
+Kernel seconds 0.040346  useful GFLOP/s 62.537
+1024x770 checksum 155084208
+
+threads=8 trial=2
+Kernel seconds 0.053695  useful GFLOP/s 46.990
+1024x770 checksum 155084208
+
+threads=8 trial=3
+Kernel seconds 0.039461  useful GFLOP/s 63.940
+1024x770 checksum 155084208
+
+threads=8 trial=4
+Kernel seconds 0.039122  useful GFLOP/s 64.494
+1024x770 checksum 155084208
+
+threads=8 trial=5
+Kernel seconds 0.054764  useful GFLOP/s 46.073
+1024x770 checksum 155084208
+
+threads=10 trial=1
+Kernel seconds 0.031762  useful GFLOP/s 79.439
+1024x770 checksum 155084208
+
+threads=10 trial=2
+Kernel seconds 0.031841  useful GFLOP/s 79.242
+1024x770 checksum 155084208
+
+threads=10 trial=3
+Kernel seconds 0.031611  useful GFLOP/s 79.818
+1024x770 checksum 155084208
+
+threads=10 trial=4
+Kernel seconds 0.032112  useful GFLOP/s 78.573
+1024x770 checksum 155084208
+
+threads=10 trial=5
+Kernel seconds 0.031920  useful GFLOP/s 79.045
+1024x770 checksum 155084208
