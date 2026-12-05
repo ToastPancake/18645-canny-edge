@@ -1,0 +1,152 @@
+ea301849e3eeddad9afcf086d09774f588b79b07
+4122b88e18a7b207730b18941f5b8c51cb4fc5d7329b828ec39fb2135fab6431  build/noise.png
+threads=1 trial=1
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.00277564 nonmax 0.00378878 hysteresis 0.00272335 total 0.00958021 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9
+threads=1 trial=2
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.00338221 nonmax 0.00364367 hysteresis 0.00255406 total 0.00992399 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9
+threads=1 trial=3
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.00262012 nonmax 0.00381916 hysteresis 0.00254883 total 0.00934396 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9
+threads=1 trial=4
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.0026474 nonmax 0.00342182 hysteresis 0.00259256 total 0.00906344 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9
+threads=1 trial=5
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.00267528 nonmax 0.00353787 hysteresis 0.00261445 total 0.00915163 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9
+threads=2 trial=1
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.00161106 nonmax 0.00296344 hysteresis 0.00408787 total 0.00908856 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9
+threads=2 trial=2
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.00198293 nonmax 0.00302461 hysteresis 0.00428539 total 0.00969944 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9
+threads=2 trial=3
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.00159925 nonmax 0.00290779 hysteresis 0.00408671 total 0.00907651 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9
+threads=2 trial=4
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.0015394 nonmax 0.0029168 hysteresis 0.00425552 total 0.0091307 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9
+threads=2 trial=5
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.00155311 nonmax 0.0031907 hysteresis 0.00449913 total 0.00961152 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9
+threads=4 trial=1
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.000963668 nonmax 0.00238277 hysteresis 0.0040907 total 0.0079113 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9
+threads=4 trial=2
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.000945102 nonmax 0.00248088 hysteresis 0.00436981 total 0.00829136 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9
+threads=4 trial=3
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.00124751 nonmax 0.00223252 hysteresis 0.00399514 total 0.00794284 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9
+threads=4 trial=4
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.00102875 nonmax 0.00247869 hysteresis 0.00412769 total 0.0081616 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9
+threads=4 trial=5
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.00104026 nonmax 0.00225821 hysteresis 0.00415872 total 0.00796382 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9
+threads=8 trial=1
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.000939976 nonmax 0.00150742 hysteresis 0.00302727 total 0.00567112 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9
+threads=8 trial=2
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.000959809 nonmax 0.00161187 hysteresis 0.00310532 total 0.00589688 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9
+threads=8 trial=3
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.000916775 nonmax 0.00149424 hysteresis 0.00307628 total 0.00567808 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9
+threads=8 trial=4
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.000896249 nonmax 0.00167125 hysteresis 0.00294817 total 0.00570798 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9
+threads=8 trial=5
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.0172574 nonmax 0.00176151 hysteresis 0.00300117 total 0.0222893 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9
+threads=10 trial=1
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.000797917 nonmax 0.00159536 hysteresis 0.00241025 total 0.00502639 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9
+threads=10 trial=2
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.000820488 nonmax 0.00154715 hysteresis 0.00237173 total 0.00492988 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9
+threads=10 trial=3
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.000982357 nonmax 0.00159049 hysteresis 0.0025428 total 0.00531132 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9
+threads=10 trial=4
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.000957545 nonmax 0.00144721 hysteresis 0.00250833 total 0.0051055 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9
+threads=10 trial=5
+src_cols: 1024
+src_rows: 770
+pmap_step: 1088
+gradient 0.000839676 nonmax 0.00143797 hysteresis 0.00249028 total 0.00498217 seconds
+23dfa58b44950664069633aa6ce46884d7314abbf6b3a51e016fb3d170d5b0e9

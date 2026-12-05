@@ -1,0 +1,235 @@
+threads=1
+UpdateCTestConfiguration  from :/afs/andrew.cmu.edu/usr15/aaronpar/private/18/18645-canny-edge/build/DartConfiguration.tcl
+Parse Config file:/afs/andrew.cmu.edu/usr15/aaronpar/private/18/18645-canny-edge/build/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/afs/andrew.cmu.edu/usr15/aaronpar/private/18/18645-canny-edge/build/DartConfiguration.tcl
+Parse Config file:/afs/andrew.cmu.edu/usr15/aaronpar/private/18/18645-canny-edge/build/DartConfiguration.tcl
+Test project /afs/andrew.cmu.edu/usr15/aaronpar/private/18/18645-canny-edge/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: canny_edges
+
+1: Test command: /afs/andrew.cmu.edu/usr15/aaronpar/private/18/18645-canny-edge/build/check_edges "/afs/andrew.cmu.edu/usr15/aaronpar/private/18/18645-canny-edge/build/baseline"
+1: Working Directory: /afs/andrew.cmu.edu/usr15/aaronpar/private/18/18645-canny-edge/build
+1: Test timeout computed to be: 1500
+1: src_cols: 1
+1: src_rows: 1
+1: pmap_step: 64
+1: gradient 1.5525e-05 nonmax 1.3956e-05 hysteresis 7.15e-07 total 0.00224041 seconds
+1: src_cols: 65
+1: src_rows: 1
+1: pmap_step: 128
+1: gradient 1.608e-05 nonmax 4.875e-06 hysteresis 9.16e-07 total 0.00206173 seconds
+1: src_cols: 1
+1: src_rows: 41
+1: pmap_step: 64
+1: gradient 2.7601e-05 nonmax 5.649e-06 hysteresis 8.64e-07 total 0.00220287 seconds
+1: src_cols: 128
+1: src_rows: 20
+1: pmap_step: 192
+1: gradient 2.5335e-05 nonmax 3.6799e-05 hysteresis 9.381e-06 total 0.00232338 seconds
+1: src_cols: 259
+1: src_rows: 41
+1: pmap_step: 320
+1: gradient 5.3945e-05 nonmax 8.1104e-05 hysteresis 3.6619e-05 total 0.00229177 seconds
+1: PASS: edge maps match OpenCV for all five input sizes
+1/1 Test #1: canny_edges ......................   Passed    0.41 sec
+
+The following tests passed:
+	canny_edges
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.45 sec
+threads=2
+UpdateCTestConfiguration  from :/afs/andrew.cmu.edu/usr15/aaronpar/private/18/18645-canny-edge/build/DartConfiguration.tcl
+Parse Config file:/afs/andrew.cmu.edu/usr15/aaronpar/private/18/18645-canny-edge/build/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/afs/andrew.cmu.edu/usr15/aaronpar/private/18/18645-canny-edge/build/DartConfiguration.tcl
+Parse Config file:/afs/andrew.cmu.edu/usr15/aaronpar/private/18/18645-canny-edge/build/DartConfiguration.tcl
+Test project /afs/andrew.cmu.edu/usr15/aaronpar/private/18/18645-canny-edge/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: canny_edges
+
+1: Test command: /afs/andrew.cmu.edu/usr15/aaronpar/private/18/18645-canny-edge/build/check_edges "/afs/andrew.cmu.edu/usr15/aaronpar/private/18/18645-canny-edge/build/baseline"
+1: Working Directory: /afs/andrew.cmu.edu/usr15/aaronpar/private/18/18645-canny-edge/build
+1: Test timeout computed to be: 1500
+1: src_cols: 1
+1: src_rows: 1
+1: pmap_step: 64
+1: gradient 3.4395e-05 nonmax 1.4589e-05 hysteresis 6.77e-07 total 0.00233773 seconds
+1: src_cols: 65
+1: src_rows: 1
+1: pmap_step: 128
+1: gradient 1.1418e-05 nonmax 4.854e-06 hysteresis 9.03e-07 total 0.0022038 seconds
+1: src_cols: 1
+1: src_rows: 41
+1: pmap_step: 64
+1: gradient 0.000145887 nonmax 4.8276e-05 hysteresis 1.536e-06 total 0.00252213 seconds
+1: src_cols: 128
+1: src_rows: 20
+1: pmap_step: 192
+1: gradient 4.1653e-05 nonmax 0.000144008 hysteresis 1.1741e-05 total 0.00249657 seconds
+1: src_cols: 259
+1: src_rows: 41
+1: pmap_step: 320
+1: gradient 0.00020239 nonmax 7.2331e-05 hysteresis 2.4567e-05 total 0.00259099 seconds
+1: PASS: edge maps match OpenCV for all five input sizes
+1/1 Test #1: canny_edges ......................   Passed    0.38 sec
+
+The following tests passed:
+	canny_edges
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.42 sec
+threads=4
+UpdateCTestConfiguration  from :/afs/andrew.cmu.edu/usr15/aaronpar/private/18/18645-canny-edge/build/DartConfiguration.tcl
+Parse Config file:/afs/andrew.cmu.edu/usr15/aaronpar/private/18/18645-canny-edge/build/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/afs/andrew.cmu.edu/usr15/aaronpar/private/18/18645-canny-edge/build/DartConfiguration.tcl
+Parse Config file:/afs/andrew.cmu.edu/usr15/aaronpar/private/18/18645-canny-edge/build/DartConfiguration.tcl
+Test project /afs/andrew.cmu.edu/usr15/aaronpar/private/18/18645-canny-edge/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: canny_edges
+
+1: Test command: /afs/andrew.cmu.edu/usr15/aaronpar/private/18/18645-canny-edge/build/check_edges "/afs/andrew.cmu.edu/usr15/aaronpar/private/18/18645-canny-edge/build/baseline"
+1: Working Directory: /afs/andrew.cmu.edu/usr15/aaronpar/private/18/18645-canny-edge/build
+1: Test timeout computed to be: 1500
+1: src_cols: 1
+1: src_rows: 1
+1: pmap_step: 64
+1: gradient 2.5278e-05 nonmax 4.051e-06 hysteresis 6.72e-07 total 0.00239559 seconds
+1: src_cols: 65
+1: src_rows: 1
+1: pmap_step: 128
+1: gradient 1.6618e-05 nonmax 4.725e-06 hysteresis 9.39e-07 total 0.00224141 seconds
+1: src_cols: 1
+1: src_rows: 41
+1: pmap_step: 64
+1: gradient 0.000381025 nonmax 6.7694e-05 hysteresis 1.861e-06 total 0.00275402 seconds
+1: src_cols: 128
+1: src_rows: 20
+1: pmap_step: 192
+1: gradient 2.4227e-05 nonmax 0.000421976 hysteresis 2.1261e-05 total 0.00285194 seconds
+1: src_cols: 259
+1: src_rows: 41
+1: pmap_step: 320
+1: gradient 0.000316529 nonmax 9.594e-05 hysteresis 5.6855e-05 total 0.00279891 seconds
+1: PASS: edge maps match OpenCV for all five input sizes
+1/1 Test #1: canny_edges ......................   Passed    0.37 sec
+
+The following tests passed:
+	canny_edges
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.41 sec
+threads=8
+UpdateCTestConfiguration  from :/afs/andrew.cmu.edu/usr15/aaronpar/private/18/18645-canny-edge/build/DartConfiguration.tcl
+Parse Config file:/afs/andrew.cmu.edu/usr15/aaronpar/private/18/18645-canny-edge/build/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/afs/andrew.cmu.edu/usr15/aaronpar/private/18/18645-canny-edge/build/DartConfiguration.tcl
+Parse Config file:/afs/andrew.cmu.edu/usr15/aaronpar/private/18/18645-canny-edge/build/DartConfiguration.tcl
+Test project /afs/andrew.cmu.edu/usr15/aaronpar/private/18/18645-canny-edge/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: canny_edges
+
+1: Test command: /afs/andrew.cmu.edu/usr15/aaronpar/private/18/18645-canny-edge/build/check_edges "/afs/andrew.cmu.edu/usr15/aaronpar/private/18/18645-canny-edge/build/baseline"
+1: Working Directory: /afs/andrew.cmu.edu/usr15/aaronpar/private/18/18645-canny-edge/build
+1: Test timeout computed to be: 1500
+1: src_cols: 1
+1: src_rows: 1
+1: pmap_step: 64
+1: gradient 1.6755e-05 nonmax 1.4506e-05 hysteresis 8.21e-07 total 0.00239579 seconds
+1: src_cols: 65
+1: src_rows: 1
+1: pmap_step: 128
+1: gradient 1.9773e-05 nonmax 5.194e-06 hysteresis 1.021e-06 total 0.0022102 seconds
+1: src_cols: 1
+1: src_rows: 41
+1: pmap_step: 64
+1: gradient 0.0176029 nonmax 0.000191349 hysteresis 2.136e-06 total 0.0204537 seconds
+1: src_cols: 128
+1: src_rows: 20
+1: pmap_step: 192
+1: gradient 2.3391e-05 nonmax 0.000771709 hysteresis 1.0382e-05 total 0.00313202 seconds
+1: src_cols: 259
+1: src_rows: 41
+1: pmap_step: 320
+1: gradient 0.00158092 nonmax 0.00268871 hysteresis 5.378e-05 total 0.00698124 seconds
+1: PASS: edge maps match OpenCV for all five input sizes
+1/1 Test #1: canny_edges ......................   Passed    0.39 sec
+
+The following tests passed:
+	canny_edges
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.40 sec
+threads=10
+UpdateCTestConfiguration  from :/afs/andrew.cmu.edu/usr15/aaronpar/private/18/18645-canny-edge/build/DartConfiguration.tcl
+Parse Config file:/afs/andrew.cmu.edu/usr15/aaronpar/private/18/18645-canny-edge/build/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/afs/andrew.cmu.edu/usr15/aaronpar/private/18/18645-canny-edge/build/DartConfiguration.tcl
+Parse Config file:/afs/andrew.cmu.edu/usr15/aaronpar/private/18/18645-canny-edge/build/DartConfiguration.tcl
+Test project /afs/andrew.cmu.edu/usr15/aaronpar/private/18/18645-canny-edge/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: canny_edges
+
+1: Test command: /afs/andrew.cmu.edu/usr15/aaronpar/private/18/18645-canny-edge/build/check_edges "/afs/andrew.cmu.edu/usr15/aaronpar/private/18/18645-canny-edge/build/baseline"
+1: Working Directory: /afs/andrew.cmu.edu/usr15/aaronpar/private/18/18645-canny-edge/build
+1: Test timeout computed to be: 1500
+1: src_cols: 1
+1: src_rows: 1
+1: pmap_step: 64
+1: gradient 1.7375e-05 nonmax 1.4194e-05 hysteresis 7.24e-07 total 0.00246554 seconds
+1: src_cols: 65
+1: src_rows: 1
+1: pmap_step: 128
+1: gradient 1.7712e-05 nonmax 5.121e-06 hysteresis 1.06e-06 total 0.00249638 seconds
+1: src_cols: 1
+1: src_rows: 41
+1: pmap_step: 64
+1: gradient 0.000602248 nonmax 0.000225594 hysteresis 3.57e-06 total 0.00367588 seconds
+1: src_cols: 128
+1: src_rows: 20
+1: pmap_step: 192
+1: gradient 3.4789e-05 nonmax 0.000579219 hysteresis 1.6e-05 total 0.00285215 seconds
+1: src_cols: 259
+1: src_rows: 41
+1: pmap_step: 320
+1: gradient 0.000459322 nonmax 0.000278311 hysteresis 3.6368e-05 total 0.00298066 seconds
+1: PASS: edge maps match OpenCV for all five input sizes
+1/1 Test #1: canny_edges ......................   Passed    0.34 sec
+
+The following tests passed:
+	canny_edges
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.36 sec
