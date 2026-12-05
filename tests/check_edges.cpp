@@ -16,7 +16,10 @@ constexpr int high_threshold = 90;
 
 cv::Mat reference_edges(const cv::Mat &image)
 {
-    const cv::Mat weights = (cv::Mat_<float>(1, 3) << 0.25f, 0.5f, 0.25f);
+    cv::Mat weights(1, 3, CV_32F);
+    weights.at<float>(0, 0) = 0.25f;
+    weights.at<float>(0, 1) = 0.5f;
+    weights.at<float>(0, 2) = 0.25f;
     cv::Mat blur, gradients[2];
     cv::sepFilter2D(image, blur, CV_32F, weights, weights, cv::Point(-1, -1),
                     0, cv::BORDER_REPLICATE);
