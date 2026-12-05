@@ -1,4 +1,4 @@
-424f458398ced3d51651ed58231337a1a5fb7fbd
+7e5d579a72177b7ba6351155ac06e9a8888a2593
 ece006.ece.local.cmu.edu
 Socket 0 CPU list: 0,2,4,6,8,10,12,14,16,18
 Input image: build/noise.png

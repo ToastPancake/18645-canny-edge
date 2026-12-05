@@ -1,2 +1,2 @@
-IPC 2.067
-Useful FLOPs/core cycle 4.866
+IPC 2.325
+Useful FLOPs/core cycle 5.473
