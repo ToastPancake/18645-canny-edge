@@ -48,7 +48,7 @@ int main(int argc, char *argv[])
     CannyWorkspace workspace(gray.size(), omp_get_max_threads());
     const CannyTimings times = workspace.run(gray, low_thresh, high_thresh, result);
     std::cerr << "gradient " << times.gradient << " nonmax " << times.nonmax
-              << " hysteresis " << times.hysteresis << " total "
+              << " hysteresis " << times.hysteresis << " output " << times.output << " total "
               << times.total << " seconds\n";
     return cv::imwrite(argv[4], result) ? 0 : 1;
 }

@@ -1,60 +1,61 @@
 #include "canny_pipeline.h"
-#include "canny_stages.h"
 #include "gaussian_sobel/pipeline.h"
 
 #include <algorithm>
 #include <chrono>
-#include <cstdint>
 #include <stdexcept>
 
 CannyWorkspace::CannyWorkspace(cv::Size size, int threads)
     : src_cols(size.width), src_rows(size.height),
-      pmap_step((src_cols + left_pad + 1 + 31) / 32 * 32),
-      bands(std::min(src_rows, threads)),
-      dx(src_rows, pmap_step, CV_16S), dy(src_rows, pmap_step, CV_16S),
-      pmap(src_rows + 2, pmap_step, CV_8U), stacks(bands)
+      stride((src_cols + 32 + 1 + 31) / 32 * 32),
+      pitch((src_cols + 63) / 64 + 2),
+      bands(std::min(src_rows, std::max(1, threads))),
+      dx(src_rows, stride, CV_16S), dy(src_rows, stride, CV_16S),
+      scratch(3 * bands, stride, CV_16S),
+      map(std::size_t(src_rows + 2) * pitch)
 {
-    auto aligned = [](const void *ptr) {
-        return reinterpret_cast<std::uintptr_t>(ptr) % 32 == 0;
-    };
-    if (!aligned(dx.data) || !aligned(dy.data) ||
-        dx.step1() != pmap_step || dy.step1() != pmap_step || pmap.step1() != pmap_step)
-        throw std::runtime_error("Unexpected Canny buffer alignment or stride");
-    for (auto &stack : stacks)
-        stack.reserve(static_cast<size_t>(src_cols) * src_rows / bands / 8);
+    for (const auto *m : {&dx, &dy, &scratch})
+        if (reinterpret_cast<std::uintptr_t>(m->data) % 32 ||
+            m->step1() != std::size_t(stride))
+            throw std::runtime_error("Unexpected Canny buffer alignment or stride");
+    pending.reserve(pitch);
 }
 
 CannyTimings CannyWorkspace::run(const cv::Mat &gray, int low_thresh, int high_thresh,
-                                cv::Mat &result)
+                                cv::Mat &result, bool stages)
 {
     using Clock = std::chrono::steady_clock;
-    short *dx_p = dx.ptr<short>(0);
-    short *dy_p = dy.ptr<short>(0);
-    unsigned char *pmap_origin = pmap.ptr<unsigned char>(1) + left_pad;
-    auto start = Clock::now();
-    pmap.setTo(0);
-    auto gradient_start = Clock::now();
-    gaussian_sobel_panels(gray.data, gray.step[0], src_cols, src_rows,
-                          dx_p, dx.step1(), dy_p, dy.step1());
-    auto gradients_done = Clock::now();
-    #pragma omp parallel for schedule(static) if(bands > 1)
-    for (int band = 0; band < bands; ++band) {
-        int top = (int)((int64_t)src_rows * band / bands);
-        int bottom = (int)((int64_t)src_rows * (band + 1) / bands);
-        nonmax(top, bottom, src_cols, src_rows, pmap_step, dx_p, dy_p,
-               pmap_origin, low_thresh, high_thresh, stacks[band]);
-    }
-    auto nonmax_done = Clock::now();
-    #pragma omp parallel for schedule(static) if(bands > 1)
-    for (int band = 0; band < bands; ++band)
-        hysteresis(pmap_step, stacks[band], bands > 1);
-    auto hysteresis_done = Clock::now();
-    cv::Mat roi(pmap, cv::Rect(left_pad, 1, src_cols, src_rows));
-    cv::compare(roi, 2, result, cv::CMP_EQ);
-    auto finish = Clock::now();
     using Seconds = std::chrono::duration<double>;
-    return {Seconds(gradients_done-gradient_start).count(),
+    if (gray.type() != CV_8UC1 || gray.cols != src_cols || gray.rows != src_rows)
+        throw std::invalid_argument("Expected grayscale input matching workspace dimensions");
+    if (low_thresh > high_thresh) std::swap(low_thresh, high_thresh);
+    // All reachable L1 magnitudes fit in 0..2040.
+    low_thresh = std::max(-1, std::min(2040, low_thresh));
+    high_thresh = std::max(-1, std::min(2040, high_thresh));
+    short *gx = dx.ptr<short>(), *gy = dy.ptr<short>();
+    const auto start = Clock::now();
+    gaussian_sobel_panels(gray.data, gray.step[0], src_cols, src_rows,
+                          gx, stride, gy, stride);
+    const auto gradients_done = stages ? Clock::now() : start;
+    #pragma omp parallel for schedule(static) if(bands > 1)
+    for (int b = 0; b < bands; ++b) {
+        int top = int(std::int64_t(src_rows) * b / bands);
+        int bottom = int(std::int64_t(src_rows) * (b + 1) / bands);
+        nonmax(top, bottom, src_cols, src_rows, stride, gx, gy, map.data(),
+               pitch, low_thresh, high_thresh, scratch.ptr<short>(3 * b));
+    }
+    const auto nonmax_done = stages ? Clock::now() : start;
+    hysteresis(map.data(), pitch, src_rows, pending);
+    const auto hysteresis_done = stages ? Clock::now() : start;
+    result.create(src_rows, src_cols, CV_8UC1);
+    #pragma omp parallel for schedule(static) if(bands > 1 && src_rows * std::size_t(src_cols) >= 65536)
+    for (int y = 0; y < src_rows; ++y)
+        unpack_edges(map.data() + std::size_t(y + 1) * pitch + 1,
+                     src_cols, result.ptr<unsigned char>(y));
+    const auto finish = Clock::now();
+    return {Seconds(gradients_done-start).count(),
             Seconds(nonmax_done-gradients_done).count(),
             Seconds(hysteresis_done-nonmax_done).count(),
+            stages ? Seconds(finish-hysteresis_done).count() : 0.,
             Seconds(finish-start).count()};
 }
