@@ -6,10 +6,16 @@ add_library(gaussian_sobel STATIC gaussian_sobel/pipeline.c gaussian_sobel/micro
 target_compile_features(gaussian_sobel PRIVATE c_std_11)
 target_compile_options(gaussian_sobel PRIVATE -O3 -march=broadwell)
 target_link_libraries(gaussian_sobel PUBLIC OpenMP::OpenMP_C)
-add_executable(baseline main.cpp canny_stages.cpp)
-target_compile_features(baseline PRIVATE cxx_std_11)
-target_compile_options(baseline PRIVATE -O3 -march=broadwell)
-target_link_libraries(baseline PRIVATE gaussian_sobel OpenMP::OpenMP_CXX ${OpenCV_LIBS})
+add_library(canny_pipeline STATIC canny_pipeline.cpp canny_stages.cpp)
+target_compile_features(canny_pipeline PUBLIC cxx_std_11)
+target_compile_options(canny_pipeline PRIVATE -O3 -march=broadwell)
+target_link_libraries(canny_pipeline PUBLIC gaussian_sobel OpenMP::OpenMP_CXX ${OpenCV_LIBS})
+
+add_executable(baseline main.cpp)
+target_link_libraries(baseline PRIVATE canny_pipeline)
+
+add_executable(benchmark_canny benchmark_canny.cpp)
+target_link_libraries(benchmark_canny PRIVATE canny_pipeline)
 
 include(CTest)
 if(BUILD_TESTING)
