@@ -1,8 +1,0 @@
-.vscode/
-build/
-*.png
-*.jpeg
-*.jpg
-
-# Generated disassembly
-*.S

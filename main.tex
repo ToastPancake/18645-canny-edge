@@ -1,0 +1,213 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{112B42}
+\definecolor{sea}{HTML}{00776E}
+\definecolor{rust}{HTML}{B94C23}
+\definecolor{pale}{HTML}{E3EFF1}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamercolor{structure}{fg=sea}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{frametitle}{\vskip5pt\insertframetitle\par\vskip2pt{\color{sea}\rule{1.05cm}{2pt}}}
+\setbeamertemplate{footline}{\hspace{6mm}\color{sea}\scriptsize\bfseries 18-645\quad / \quad CANNY EDGE DETECTION\hfill\insertframenumber\hspace{6mm}\vskip7pt}
+\setbeamersize{text margin left=7mm,text margin right=7mm}
+\newcommand{\key}[1]{{\color{sea}\bfseries #1}}
+\newcommand{\stat}[2]{\par{\color{sea}\LARGE\bfseries #1}\par\smallskip{\small #2}\par\medskip}
+\newcommand{\photo}[2]{\begin{minipage}{.315\linewidth}\centering\includegraphics[width=\linewidth]{0801-#1.png}\\[-1pt]{\scriptsize\bfseries #2}\end{minipage}}
+\newcommand{\chart}[2]{\begin{columns}[c,onlytextwidth]\column{.70\textwidth}\includegraphics[width=\linewidth]{#1.pdf}\column{.28\textwidth}#2\end{columns}}
+\newcommand{\smallphoto}[2]{\begin{minipage}{.252\linewidth}\centering\includegraphics[width=\linewidth]{0801-#1.png}\\[-1pt]{\tiny\bfseries #2}\end{minipage}}
+\begin{document}
+% Opening, 35 seconds. Begin with the detected contours in the photograph.
+\begin{frame}[plain]
+\begin{columns}[onlytextwidth]
+\column{.45\textwidth}
+\key{18-645 \quad / \quad Carnegie Mellon}\par\bigskip
+{\huge\bfseries Canny edge\\ detection on\\ Broadwell}\par\bigskip
+\stat{$4.23\times$ faster}{than matched OpenCV on one core, with identical edge maps.}
+{\small Aaron Park, Clarence Choy\\and Ricky Cui}
+\column{.53\textwidth}
+\includegraphics[width=\linewidth]{0801-overlay.png}
+{\scriptsize DIV2K 0801 \quad Our detected edges appear in orange.}
+\end{columns}
+\end{frame}
+\begin{frame}{How do we turn a photograph into contours?}
+\centering
+\photo{gray}{Grayscale input}\hfill\photo{ours}{Detected edges}\hfill\photo{overlay}{Edges over the input}
+\par\bigskip
+\begin{columns}[T,onlytextwidth]
+\column{.32\textwidth}\key{1 \quad Gaussian + Sobel}\\[3pt]\small Smooth the image and measure changes in brightness.
+\column{.32\textwidth}\key{2 \quad Suppression}\\[3pt]\small Keep local peaks and classify them as strong or weak.
+\column{.31\textwidth}\key{3 \quad Hysteresis}\\[3pt]\small Keep weak edges connected to a strong one.
+\end{columns}
+\end{frame}
+% Gaussian presenter, 80 seconds across the next two frames.
+\begin{frame}{Three filtered rows produce one blurred row}
+\begin{columns}[c,onlytextwidth]
+\column{.51\textwidth}
+\begin{tikzpicture}[x=.68cm,y=.84cm]
+\foreach \y in {0,1,2}{
+\foreach \x/\w in {0/1,1/2,2/1}{
+\fill[pale] (\x,\y) rectangle +(.92,.88);
+\node at (\x+.46,\y+.44) {\w};}
+\draw[->,thick,sea] (3.1,\y+.44)--(4,\y+.44);
+\fill[sea!18] (4.2,\y) rectangle +(1.25,.88);
+\node at (4.82,\y+.44) {$H_{\y}$};
+\draw[->,sea,thick] (5.6,\y+.44)--(7.35,1.44) node[midway,fill=white,inner sep=1pt,font=\scriptsize]{\ifnum\y=1 2\else 1\fi};}
+\node[fill=sea,text=white,minimum size=7mm] at (8,1.44){$B$};
+\node[font=\scriptsize] at (1.5,3.33){Horizontal weights};
+\node[font=\scriptsize] at (6.5,3.33){Vertical weights};
+\end{tikzpicture}
+\[B=(H_0+2H_1+H_2)/16\]
+\column{.46\textwidth}
+\key{Eight pixels per AVX2 vector}\par\smallskip
+Convert grayscale bytes to floats and compute each horizontal sum as $L+2C+R$.\par\medskip
+\key{Reuse two rows}\par\smallskip
+As the filter moves down, compute only the new bottom row. Keep fractional values through Sobel.
+\end{columns}
+\end{frame}
+\begin{frame}{Gaussian and Sobel share a cache-sized panel}
+\centering
+\begin{tikzpicture}[x=1cm]
+\foreach \x/\a/\b in {0/{$24\times132$}/{Input bytes},4.85/{$22\times130$}/{Blurred floats},9.7/{$20\times128$}/{Gradient pairs}}{
+\fill[pale,rounded corners=3pt] (\x,0) rectangle +(3.85,1.65);
+\node[font=\Large\bfseries] at (\x+1.925,1.08){\a};
+\node[font=\small] at (\x+1.925,.48){\b};}
+\foreach \x in {3.95,8.8}\draw[sea,very thick,->](\x,.82)--+(.77,0);
+\end{tikzpicture}
+\par\medskip
+\begin{columns}[T,onlytextwidth]
+\column{.47\textwidth}\stat{10.55 MiB}{Full floating-point blur for image 0801.}
+\column{.50\textwidth}\stat{14.1 KiB per worker}{Three horizontal rows and 22 blurred rows, padded to 144 floats each.}
+\end{columns}
+\raggedright\small Each worker runs Sobel immediately, then overwrites its buffers. Recomputing the narrow overlap lets neighboring panels run independently.
+\end{frame}
+% Sobel presenter, 45 seconds. Advance twice to show the tile traversal.
+\begin{frame}{One panel takes 32 Sobel microkernel calls}
+\centering
+\begin{tikzpicture}[x=1.52cm,y=.475cm]
+\foreach \r in {0,...,3}\foreach \c in {0,...,7}{
+\pgfmathtruncatemacro{\idx}{8*\r+\c+1}
+\fill[pale] (\c,-\r) rectangle +(.98,-.94);
+\ifnum\idx=1 \fill[sea] (\c,-\r) rectangle +(.98,-.94);\fi
+\ifnum\idx<9 \only<2->{\fill[sea] (\c,-\r) rectangle +(.98,-.94);}\fi
+\only<3->{\fill[sea] (\c,-\r) rectangle +(.98,-.94);}
+\node[font=\scriptsize,text=ink] at (\c+.49,-\r-.47){\idx};
+\ifnum\idx=1 \node[white,font=\scriptsize] at (\c+.49,-\r-.47){1};\fi
+\ifnum\idx<9 \only<2->{\node[white,font=\scriptsize] at (\c+.49,-\r-.47){\idx};}\fi
+\only<3->{\node[white,font=\scriptsize] at (\c+.49,-\r-.47){\idx};}}
+\node[font=\small] at (4,.62){128 columns $\ \cdot\ $ 8 tiles across};
+\node[rotate=90,font=\scriptsize] at (-.23,-2){20 rows};
+\end{tikzpicture}
+\par\medskip
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}\key{Inside each $5\times16$ tile}\\[4pt]\small AVX2 computes $G_x$ and $G_y$ from shared samples. We round both results to signed 16-bit integers.
+\column{.49\textwidth}\key{Across panels}\\[4pt]\small OpenMP \texttt{collapse(2)} distributes panels across threads. Similar costs and disjoint writes allow static scheduling.
+\end{columns}
+\end{frame}
+% Suppression and hysteresis presenter, about 2 minutes.
+\begin{frame}{Suppression keeps peaks along the gradient}
+\begin{columns}[c,onlytextwidth]
+\column{.43\textwidth}\centering
+\begin{tikzpicture}[x=1.32cm,y=1.12cm]
+\foreach \x/\y/\v in {0/2/34,1/2/94,2/2/53,0/1/65,1/1/98,2/1/81,0/0/77,1/0/101,2/0/40}{
+\fill[pale] (\x,\y) rectangle +(.96,.95);
+\ifnum\y=1\fill[sea!28] (\x,\y) rectangle +(.96,.95);\fi
+\node at (\x+.48,\y+.47){\v};}
+\draw[sea,very thick] (1,1) rectangle +(.96,.95);
+\draw[<->,sea,thick] (.15,.99)--(2.8,.99);
+\end{tikzpicture}
+\par\small Horizontal gradient example\\
+\key{$98>65$ and $98\geq81$}
+\column{.54\textwidth}
+\key{16 pixels per AVX2 vector}\par\smallskip
+Compute $|G_x|+|G_y|$ in three rolling rows. Skip a vector if every value is at most 40.\par\medskip
+Use fixed-point comparisons to choose the two neighbors for each lane.\par\medskip
+\key{Surviving peaks}\quad $41$--$90$ weak, above $90$ strong.
+\end{columns}
+\end{frame}
+\begin{frame}{Two bits per pixel connect the last two stages}
+\centering
+\begin{tikzpicture}[x=.65cm,y=.84cm]
+\foreach \y/\lab in {2/Peak,1/Strong,0/Weak}{
+\node[anchor=east,font=\small\bfseries] at (-.15,\y+.44){\lab};}
+\foreach \v [count=\i from 0] in {0,98,72,55,0,0,85,0,120,0,0,68,0,0,95,0}{
+\foreach \y in {0,1,2}\fill[pale] (\i,\y) rectangle +(.93,.88);
+\node[font=\scriptsize] at (\i+.465,2.44){\v};
+\ifnum\v>90\fill[sea] (\i,1) rectangle +(.93,.88);\node[white] at (\i+.465,1.44){1};\else\node at (\i+.465,1.44){0};\fi
+\ifnum\v>40 \ifnum\v<91 \fill[rust] (\i,0) rectangle +(.93,.88);\node[white] at (\i+.465,.44){1};\else\node at (\i+.465,.44){0};\fi\else\node at (\i+.465,.44){0};\fi}
+\end{tikzpicture}
+\par\bigskip
+\begin{columns}[T,onlytextwidth]
+\column{.49\textwidth}\key{Pack four vectors}\\[3pt]\small Movemask and bit extraction combine four groups of 16 pixels into two 64-bit masks.
+\column{.48\textwidth}\key{Parallelize by row band}\\[3pt]\small Each thread writes complete bitmap rows and computes its own boundary magnitudes.
+\end{columns}
+\end{frame}
+\begin{frame}{Hysteresis follows connected weak edges}
+\begin{columns}[c,onlytextwidth]
+\column{.56\textwidth}
+\begin{tikzpicture}[x=.68cm,y=.68cm]
+\foreach \x in {0,...,9}\foreach \y in {0,...,3}\fill[pale] (\x,\y) rectangle +(.92,.92);
+\fill[sea](1,2) rectangle +(.92,.92);
+\foreach \x/\y/\step in {2/2/2,3/2/2,4/1/3,5/1/3,6/2/4,7/3/4}{
+\fill[rust] (\x,\y) rectangle +(.92,.92);
+\only<\step->{\fill[sea] (\x,\y) rectangle +(.92,.92);}}
+\foreach \x in {8,9}\fill[rust] (\x,0) rectangle +(.92,.92);
+\draw[dashed,thick] (4.96,-.15)--(4.96,4.1);
+\node[font=\scriptsize] at (4.96,4.5){Word boundary};
+\end{tikzpicture}
+\par\smallskip\small\key{Accepted}\quad\textcolor{rust}{\textbf{Weak}}\quad Shown with 5-bit words
+\column{.42\textwidth}
+\key{64 pixels per word}\par\smallskip
+Shift the strong mask left and right. Intersect the expanded mask with weak bits to promote neighbors.\par\medskip
+\only<1>{Start with one strong seed.}\only<2>{Repeat within the row until no more pixels join.}\only<3>{Check adjacent rows and carry across word boundaries.}\only<4>{Revisit earlier rows as needed. The isolated pair stays weak.}
+\end{columns}
+\end{frame}
+\begin{frame}{Serial bitmap tracking beat our parallel traversal}
+\chart{bitmap}{\stat{7.07 to 0.90}{Milliseconds in hysteresis, ten-thread run.}\small The earlier traversal used atomics. The new version changes both the representation and the algorithm.}
+\end{frame}
+% Results presenter, 3 minutes. Compare one-core results before discussing scaling.
+\begin{frame}{Two OpenCV baselines answer different questions}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\key{Matched OpenCV}\par\smallskip
+Do we reproduce the same edges?\par\smallskip
+\small Gaussian blur, two Sobel derivatives, signed 16-bit conversion, then Canny on the gradients.
+\column{.47\textwidth}
+\key{Direct OpenCV}\par\smallskip
+How fast is a single Canny call?\par\smallskip
+\small Canny receives the grayscale image directly and skips the explicit Gaussian blur.
+\end{columns}
+\par\bigskip
+\hrule\medskip
+\small\key{20 DIV2K images}\quad 2.57--3.40 megapixels, thresholds 40 and 90, $L_1$ norm.\\[5pt]
+\key{Xeon E5-2640 v4}\quad 1, 2, 4, 8 and 10 physical cores on one socket.\\[5pt]
+\key{Timing}\quad Two warmups, then 15 trials per image. We report the median of image medians and compute speedups per image before aggregation.
+\end{frame}
+\begin{frame}{Every pixel matched in all 100 image--thread tests}
+\centering
+\smallphoto{gray}{Grayscale input}\hspace{5mm}\smallphoto{ours}{Our detector}\hspace{5mm}\smallphoto{matched}{Matched OpenCV}\\[4pt]
+\smallphoto{overlay}{Our edges in orange}\hspace{5mm}\smallphoto{direct}{Direct OpenCV}\hspace{5mm}\smallphoto{difference}{Blue: ours only \quad Orange: direct only}
+\par\smallskip\scriptsize DIV2K 0801. Direct OpenCV differs on 10.61\% of pixels here. The dataset median is 7.88\%.
+\end{frame}
+\begin{frame}{On one core, we beat matched OpenCV by $4.23\times$}
+\chart{runtime}{\stat{5.58 ms}{Our one-core runtime, compared with 23.48 ms matched and 21.28 ms direct.}\stat{1.59 ms}{Our ten-core runtime. Both baselines were fastest on one core.}}
+\end{frame}
+\begin{frame}{Gaussian--Sobel scales better than the full detector}
+\chart{scaling}{\stat{$7.45\times$}{Gaussian--Sobel}\stat{$6.43\times$}{Non-maximum suppression}\stat{$3.57\times$}{End to end, ten cores versus one.}}
+\end{frame}
+\begin{frame}{Hysteresis takes 56\% of runtime at ten threads}
+\chart{stages}{\stat{3.13 to 0.43 ms}{Gaussian--Sobel shrinks as we add cores.}\stat{0.71 to 0.89 ms}{Serial hysteresis becomes the largest remaining cost.}}
+\end{frame}
+% Closing, 35 seconds.
+\begin{frame}{Where would we spend another semester?}
+\key{1 \quad Parallelize edge tracking across row bands}\par
+Label connected groups locally, then merge groups that touch across boundaries. Check whether merging costs less than serial traversal.\par\medskip
+\key{2 \quad Isolate the benefit of fusion}\par
+Resize the same scenes and compare cache misses and time with a full-image blur feeding the same Sobel kernel.\par\medskip
+\key{3 \quad Explain OpenCV's slowdown}\par
+Repeat the sweep with controlled thread placement and a known threading backend.
+\par\bigskip
+\textbf{Our result}\quad\key{$4.23\times$ faster on one core with identical matched output.}
+\end{frame}
+\end{document}
